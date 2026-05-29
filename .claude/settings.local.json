@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(Get-Process -Id 16732 -ErrorAction SilentlyContinue)",
+      "PowerShell(cd \"c:\\\\Users\\\\erica\\\\projects\"; python organize_media_ui.py 2>&1; Write-Output \"Exit: $LASTEXITCODE\")",
+      "PowerShell(Get-Command py, python3 -ErrorAction SilentlyContinue)",
+      "PowerShell(uv python find 2>&1)",
+      "PowerShell(cd \"c:\\\\Users\\\\erica\\\\projects\"; $py = \\(uv python find\\); & $py organize_media_ui.py 2>&1; Write-Output \"Exit: $LASTEXITCODE\")",
+      "PowerShell(Add-Type -AssemblyName System.Windows.Forms; Add-Type -AssemblyName System.Drawing; $screen = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds; $bmp = New-Object System.Drawing.Bitmap\\($screen.Width, $screen.Height\\); $g = [System.Drawing.Graphics]::FromImage\\($bmp\\); $g.CopyFromScreen\\($screen.Location, [System.Drawing.Point]::Empty, $screen.Size\\); $bmp.Save\\(\"C:\\\\Users\\\\erica\\\\AppData\\\\Local\\\\Temp\\\\ui_screenshot2.png\"\\); $g.Dispose\\(\\); $bmp.Dispose\\(\\); \"done\")",
+      "PowerShell(Start-Sleep -Milliseconds 500; Add-Type -AssemblyName System.Windows.Forms; Add-Type -AssemblyName System.Drawing; $screen = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds; $bmp = New-Object System.Drawing.Bitmap\\($screen.Width, $screen.Height\\); $g = [System.Drawing.Graphics]::FromImage\\($bmp\\); $g.CopyFromScreen\\($screen.Location, [System.Drawing.Point]::Empty, $screen.Size\\); $bmp.Save\\(\"C:\\\\Users\\\\erica\\\\AppData\\\\Local\\\\Temp\\\\ui_screenshot3.png\"\\); $g.Dispose\\(\\); $bmp.Dispose\\(\\); \"done\")",
+      "PowerShell($py = \\(uv python find\\); & $py -m pip --version 2>&1)",
+      "PowerShell(\\(Get-Command pip -ErrorAction SilentlyContinue\\).Source; \\(Get-Command python -ErrorAction SilentlyContinue\\).Source; python -m pip --version 2>$null)",
+      "PowerShell(Start-Process \"C:\\\\Users\\\\erica\\\\projects\\\\.venv\\\\Scripts\\\\python.exe\" -ArgumentList \"organize_media_ui.py\" -WorkingDirectory \"C:\\\\Users\\\\erica\\\\projects\")",
+      "PowerShell(winget install --id Git.Git -e --source winget)",
+      "PowerShell($env:PATH = [System.Environment]::GetEnvironmentVariable\\('PATH', 'Machine'\\) + ';' + [System.Environment]::GetEnvironmentVariable\\('PATH', 'User'\\); git --version; gh --version 2>$null)"
+    ]
+  }
+}

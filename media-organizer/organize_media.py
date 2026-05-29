@@ -128,12 +128,15 @@ def organize(
     dup_action: str,
     recursive: bool,
     dry_run: bool,
+    limit: int | None = None,
 ) -> None:
     files = []
     for source in sources:
         glob = source.rglob if recursive else source.glob
         files.extend(p for p in glob('*') if p.is_file() and p.suffix.lower() in ALL_MEDIA)
     files = sorted(set(files))
+    if limit:
+        files = files[:limit]
 
     if not files:
         print('No media files found.')

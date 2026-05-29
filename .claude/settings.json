@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell($env:PATH = [System.Environment]::GetEnvironmentVariable\\('PATH', 'Machine'\\) + ';' + [System.Environment]::GetEnvironmentVariable\\('PATH', 'User'\\); gh auth status)",
+      "PowerShell($env:PATH = [System.Environment]::GetEnvironmentVariable\\('PATH', 'Machine'\\) + ';' + [System.Environment]::GetEnvironmentVariable\\('PATH', 'User'\\); Set-Location \"C:\\\\Users\\\\erica\\\\projects\"; git init; git add organize_media.py organize_media_ui.py .gitignore; git commit -m \"Media organizer with iCloud support\")",
+      "PowerShell($env:PATH = [System.Environment]::GetEnvironmentVariable\\('PATH', 'Machine'\\) + ';' + [System.Environment]::GetEnvironmentVariable\\('PATH', 'User'\\); Set-Location \"C:\\\\Users\\\\erica\\\\projects\"; git config --global user.email \"ericengleemail@gmail.com\"; git config --global user.name \"eaengle\"; git commit -m \"Media organizer with iCloud support\")",
+      "PowerShell($env:PATH = [System.Environment]::GetEnvironmentVariable\\('PATH', 'Machine'\\) + ';' + [System.Environment]::GetEnvironmentVariable\\('PATH', 'User'\\); Set-Location \"C:\\\\Users\\\\erica\\\\projects\"; gh repo create media-organizer --public --source=. --remote=origin --push)",
+      "Bash(git clone *)",
+      "Bash(mkdir \"c:/Users/erica/projects/media-organizer\")",
+      "Bash(mv \"c:/Users/erica/projects/organize_media.py\" \"c:/Users/erica/projects/media-organizer/\")",
+      "Bash(mv \"c:/Users/erica/projects/organize_media_ui.py\" \"c:/Users/erica/projects/media-organizer/\")",
+      "Bash(mv \"c:/Users/erica/projects/__pycache__\" \"c:/Users/erica/projects/media-organizer/\")"
+    ]
+  }
+}

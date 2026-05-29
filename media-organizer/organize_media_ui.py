@@ -67,6 +67,7 @@ class App(tk.Tk):
         self._dup_action = tk.StringVar(value='move-to-folder')
         self._recursive = tk.BooleanVar(value=True)
         self._dry_run = tk.BooleanVar(value=False)
+        self._batch_size = tk.IntVar(value=0)
         self._running = False
         self._log_queue: queue.Queue[str | None] = queue.Queue()
 
@@ -190,7 +191,7 @@ class App(tk.Tk):
         dup_box.grid(row=2, column=1, sticky='w', padx=8, pady=4)
 
         check_frame = tk.Frame(opt_frame, bg=BG)
-        check_frame.grid(row=3, column=0, columnspan=2, sticky='w', padx=8, pady=(4, 8))
+        check_frame.grid(row=3, column=0, columnspan=2, sticky='w', padx=8, pady=(4, 4))
         for var, lbl in ((self._recursive, 'Recursive (scan subfolders)'),
                          (self._dry_run, 'Dry run (preview only)')):
             tk.Checkbutton(
@@ -198,6 +199,17 @@ class App(tk.Tk):
                 bg=BG, fg=FG, selectcolor=PANEL, activebackground=BG,
                 activeforeground=FG, font=FONT,
             ).pack(side='left', padx=(0, 20))
+
+        self._label_row(opt_frame, 4, 'Batch size:')
+        batch_frame = tk.Frame(opt_frame, bg=BG)
+        batch_frame.grid(row=4, column=1, sticky='w', padx=8, pady=(4, 8))
+        tk.Spinbox(
+            batch_frame, from_=0, to=99999, textvariable=self._batch_size,
+            width=8, bg=PANEL, fg=FG, buttonbackground=PANEL,
+            insertbackground=FG, relief='flat', font=FONT,
+        ).pack(side='left')
+        tk.Label(batch_frame, text='  (0 = all)', bg=BG, fg=FG_DIM, font=FONT,
+                 ).pack(side='left')
 
         # Style comboboxes
         style = ttk.Style(self)
@@ -318,6 +330,8 @@ class App(tk.Tk):
                 self._recursive.set(data['recursive'])
             if 'dry_run' in data:
                 self._dry_run.set(data['dry_run'])
+            if 'batch_size' in data:
+                self._batch_size.set(data['batch_size'])
             if email := data.get('icloud_email'):
                 self._icloud_email.set(email)
                 password = keyring.get_password(_KEYRING_SERVICE, email)
@@ -341,6 +355,7 @@ class App(tk.Tk):
                 'recursive': self._recursive.get(),
                 'dry_run': self._dry_run.get(),
                 'icloud_email': email,
+                'batch_size': self._batch_size.get(),
             }
             _CONFIG_FILE.write_text(json.dumps(data))
             if email and password:
@@ -470,6 +485,7 @@ class App(tk.Tk):
                 sys.stdout.write('DRY RUN — no files will be changed.\n\n')
 
             all_sources = list(sources)
+            limit = self._batch_size.get() or None
 
             if self._icloud_api is not None:
                 temp_dir = Path(tempfile.mkdtemp(prefix='icloud_'))
@@ -483,6 +499,8 @@ class App(tk.Tk):
                     sys.stdout.write('Scanning iCloud library…\n\n')
                 for i, photo in enumerate(self._icloud_api.photos.all):
                     if self._stop_event.is_set():
+                        break
+                    if limit and i >= limit:
                         break
                     n = i + 1
                     if total is not None:
@@ -514,6 +532,7 @@ class App(tk.Tk):
                     dup_action=self._dup_action.get(),
                     recursive=self._recursive.get(),
                     dry_run=self._dry_run.get(),
+                    limit=limit,
                 )
         except Exception as e:
             sys.stdout.write(f'\nERROR: {e}\n')
