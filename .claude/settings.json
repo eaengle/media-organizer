@@ -9,7 +9,20 @@
       "Bash(mkdir \"c:/Users/erica/projects/media-organizer\")",
       "Bash(mv \"c:/Users/erica/projects/organize_media.py\" \"c:/Users/erica/projects/media-organizer/\")",
       "Bash(mv \"c:/Users/erica/projects/organize_media_ui.py\" \"c:/Users/erica/projects/media-organizer/\")",
-      "Bash(mv \"c:/Users/erica/projects/__pycache__\" \"c:/Users/erica/projects/media-organizer/\")"
+      "Bash(mv \"c:/Users/erica/projects/__pycache__\" \"c:/Users/erica/projects/media-organizer/\")",
+      "Bash(git add *)",
+      "Bash(git commit -m ' *)",
+      "Bash(git push *)",
+      "Bash(git pull *)",
+      "Bash(git -C \"c:\\\\Users\\\\erica\\\\projects\" status)",
+      "Bash(git -C \"c:\\\\Users\\\\erica\\\\projects\" log --oneline -5)",
+      "Bash(git -C \"c:\\\\Users\\\\erica\\\\projects\" add WallpaperPlatform/wallpapers/ember-wastes/index.html)",
+      "Bash(git -C 'c:\\\\Users\\\\erica\\\\projects' commit -m ' *)",
+      "Bash(git -C \"c:\\\\Users\\\\erica\\\\projects\\\\WallpaperPlatform\" status)",
+      "Bash(git -C \"c:\\\\Users\\\\erica\\\\projects\\\\WallpaperPlatform\" log --oneline -5)",
+      "Bash(git -C \"c:\\\\Users\\\\erica\\\\projects\\\\WallpaperPlatform\" add wallpapers/ember-wastes/index.html)",
+      "Bash(git -C 'c:\\\\Users\\\\erica\\\\projects\\\\WallpaperPlatform' commit -m ' *)",
+      "Bash(git -C \"c:\\\\Users\\\\erica\\\\projects\\\\WallpaperPlatform\" push)"
     ]
   }
 }
